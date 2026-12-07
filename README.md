@@ -62,3 +62,7 @@ Results: [`docs/results/results.md`](docs/results/results.md) (numbers in `docs/
 ## Stack
 - **api**: FastAPI, Pydantic AI, OpenRouter (`openai/gpt-4.1`, `deepseek/deepseek-v4.1-flash`), SQLAlchemy async, Postgres with pgvector
 - **web**: Next.js, TypeScript, React Flow, zustand, Tailwind
+
+## License
+
+[MIT](LICENSE) © 2026 Chaitanya Deshpande

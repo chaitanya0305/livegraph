@@ -2,6 +2,7 @@
   "name": "@livegraph/web",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev --port 3000",
     "dev:mock": "NEXT_PUBLIC_MOCK=1 next dev --port 3000",

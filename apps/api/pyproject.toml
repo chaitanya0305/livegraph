@@ -1,6 +1,7 @@
 [project]
 name = "livegraph"
 version = "0.1.0"
+license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "fastapi>=0.115",
@@ -8,6 +9,8 @@ dependencies = [
   "pydantic>=2.8",
   "pydantic-settings>=2.4",
   "pydantic-ai-slim[openai]>=1.0",
+  "pydantic-core>=2.20",
+  "openai>=1.0",
   "sqlalchemy[asyncio]>=2.0.30",
   "asyncpg>=0.29",
   "pgvector>=0.3",
@@ -19,7 +22,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "websockets>=13"]
 
 [build-system]
 requires = ["hatchling"]
