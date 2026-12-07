@@ -15,14 +15,18 @@ was streamed, the buffer is reset to the final text.
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections.abc import Callable
 from typing import Any
 
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai import Agent
 from pydantic_ai.models import Model
 from pydantic_ai.usage import RunUsage, UsageLimits
 
 from livegraph.agents.base import AgentResult, DeltaFn
+
+log = logging.getLogger(__name__)
 
 
 def _noop(_: str) -> None:
@@ -62,6 +66,7 @@ async def run_agent(
                             partial = await stream.validate_response_output(response, allow_partial=True)
                             text = render(partial)
                         except Exception:  # no output yet / incomplete partial / validator retry
+                            log.debug("partial output not renderable yet", exc_info=True)
                             continue
                         if len(text) > len(sent):
                             on_delta(text[len(sent) :])  # append-only renderers: the new tail

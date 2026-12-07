@@ -17,7 +17,7 @@ from livegraph.db.base import Base
 
 try:  # prefer the real backend models so create_all covers node_versions properly
     import livegraph.db.models  # noqa: F401
-except Exception:  # pragma: no cover - backend models not available yet
+except ImportError:  # pragma: no cover - backend models not available yet
     pass
 if "node_versions" not in Base.metadata.tables:
     Table("node_versions", Base.metadata, Column("id", PGUUID(as_uuid=True), primary_key=True))

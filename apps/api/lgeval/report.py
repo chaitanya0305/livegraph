@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import math
 import random
 from collections import defaultdict
@@ -19,6 +20,8 @@ from pydantic import BaseModel, ValidationError
 from lgeval.schema import ClaimLabel, JudgeCost, Manifest, PairwiseRecord, RecomputeRecord, RunRecord, ScoreRecord
 
 T = TypeVar("T", bound=BaseModel)
+
+log = logging.getLogger("lgeval.report")
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_OUT = REPO_ROOT / "docs" / "results"
@@ -226,7 +229,7 @@ def _try_metrics_aggregate(scores: list[ScoreRecord]) -> dict[str, dict[str, dic
     """Uses lgeval.metrics.aggregate when it exists and returns the documented shape; else None."""
     try:
         from lgeval.metrics import aggregate  # type: ignore[attr-defined]
-    except Exception:
+    except ImportError:
         return None
     try:
         agg = aggregate(scores)
@@ -235,7 +238,8 @@ def _try_metrics_aggregate(scores: list[ScoreRecord]) -> dict[str, dict[str, dic
                 if not {"mean", "ci_low", "ci_high", "n"} <= set(v):
                     return None
         return agg
-    except Exception:
+    except Exception:  # a broken aggregate must not break the report; the caller falls back
+        log.warning("lgeval.metrics.aggregate failed; falling back to built-in aggregation", exc_info=True)
         return None
 
 

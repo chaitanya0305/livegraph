@@ -42,6 +42,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai.usage import UsageLimits
 
 from livegraph import rag
@@ -282,8 +283,10 @@ class RunScheduler:
             self._loop_task.cancel()
             try:
                 await self._loop_task
-            except (asyncio.CancelledError, Exception):
-                pass
+            except asyncio.CancelledError:
+                pass  # expected: we just cancelled the loop task
+            except Exception:
+                log.exception("engine loop task failed during stop")
 
     async def _loop(self) -> None:
         while not self._stopped:

@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import logging
 import os
 import re
 from collections.abc import Awaitable, Callable
@@ -61,8 +62,8 @@ def _settings() -> tuple[str, str]:
             s = get_settings()
             key = key or s.openrouter_api_key
             base = base or s.openrouter_base_url
-        except Exception:
-            pass
+        except Exception:  # settings are optional here; env vars and defaults still apply
+            logging.getLogger("lgeval.metrics").warning("could not load livegraph settings", exc_info=True)
     return key, (base or "https://openrouter.ai/api/v1").rstrip("/")
 
 

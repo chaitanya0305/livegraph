@@ -86,8 +86,8 @@ def _price(model: str) -> tuple[float, float]:
         p = load_pricing([model]).get(model)
         if p is not None:
             return p.in_per_m, p.out_per_m
-    except Exception:
-        pass
+    except Exception:  # pricing is optional; fall back to the default rates below
+        log.warning("pricing lookup failed for %s; using default rates", model, exc_info=True)
     return 0.40, 1.60
 
 
