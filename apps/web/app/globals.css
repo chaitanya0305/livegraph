@@ -171,23 +171,8 @@ body {
   animation: lg-node-in 420ms var(--ease-expo) both;
 }
 
-@keyframes lg-glow {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 1px var(--accent),
-      0 0 0 4px oklch(0.62 0.2 262 / 0.12),
-      0 8px 24px -8px var(--accent-glow);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px var(--accent),
-      0 0 0 7px oklch(0.62 0.2 262 / 0.06),
-      0 10px 32px -8px var(--accent-glow);
-  }
-}
 .lg-running {
-  animation: lg-glow 1.8s ease-in-out infinite;
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 @keyframes lg-attention {
@@ -225,6 +210,7 @@ body {
   inset: 0;
   width: 40%;
   background: linear-gradient(90deg, transparent, oklch(0.99 0.002 250 / 0.9), transparent);
+  /* fixmyslop-ignore[ui/gimmick-animation] loading-skeleton sweep communicates a pending state; reduced-motion is handled globally below */
   animation: lg-shimmer 1.6s var(--ease-out) infinite;
 }
 

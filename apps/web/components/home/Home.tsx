@@ -76,16 +76,16 @@ export function Home() {
       <header className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
         <Logo />
         {MOCK ? (
-          <span className="rounded bg-violet-soft px-1.5 py-0.5 font-mono text-[11px] text-violet">mock mode</span>
+          <span className="rounded bg-violet-soft px-1.5 py-0.5 font-mono text-xs text-violet">mock mode</span>
         ) : null}
       </header>
 
       <main className="mx-auto max-w-5xl px-6 pt-[12vh] pb-24">
         <div className="max-w-2xl">
-          <h1 className="text-[34px] leading-[1.15] font-semibold tracking-[-0.02em] text-balance">
+          <h1 className="text-4xl leading-tight font-semibold tracking-tight text-balance">
             What should the agents figure out?
           </h1>
-          <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
+          <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-ink-2">
             A planner builds the research workflow in front of you, step by step. Every step streams its work, and you can
             steer, edit, rerun or veto any of it while it runs.
           </p>
@@ -116,7 +116,7 @@ export function Home() {
                   rows={3}
                   autoFocus
                   placeholder="e.g. Is it worth migrating our analytics stack to DuckDB this year?"
-                  className="block w-full resize-none rounded-t-2xl bg-transparent focus-visible:outline-none px-5 pt-4 pb-2 text-[16px] leading-relaxed outline-none placeholder:text-ink-4"
+                  className="block w-full resize-none rounded-t-2xl bg-transparent focus-visible:outline-none px-5 pt-4 pb-2 text-base leading-relaxed outline-none placeholder:text-ink-4"
                 />
                 {uploads.length ? (
                   <ul className="flex flex-wrap gap-1.5 px-4 pb-2">
@@ -124,7 +124,7 @@ export function Home() {
                       <li
                         key={u.key}
                         className={cx(
-                          "inline-flex h-7 max-w-64 items-center gap-1.5 rounded-md px-2 text-[12px]",
+                          "inline-flex h-7 max-w-64 items-center gap-1.5 rounded-md px-2 text-xs",
                           u.status === "error" ? "bg-red-soft text-red-ink" : "bg-sunken text-ink-2",
                         )}
                         title={u.error}
@@ -147,8 +147,8 @@ export function Home() {
                 ) : null}
                 <div className="flex items-center gap-2 border-t border-line px-3 py-2.5">
                   <FilePicker onFiles={addFiles} />
-                  <span className="hidden text-[12px] text-ink-4 sm:inline">Drop .pdf, .md or .txt files to ground the research</span>
-                  <span className="ml-auto hidden items-center gap-1 text-[11.5px] text-ink-4 sm:flex">
+                  <span className="hidden text-xs text-ink-4 sm:inline">Drop .pdf, .md or .txt files to ground the research</span>
+                  <span className="ml-auto hidden items-center gap-1 text-xs text-ink-4 sm:flex">
                     <Kbd>Enter</Kbd> to start
                   </span>
                   <Button type="submit" variant="primary" loading={submitting} disabled={!goal.trim() || uploading}>
@@ -158,7 +158,7 @@ export function Home() {
                 </div>
               </div>
             </Dropzone>
-            {error ? <p className="mt-3 text-[13px] text-red-ink">{error}</p> : null}
+            {error ? <p className="mt-3 text-sm text-red-ink">{error}</p> : null}
           </form>
 
           <div className="mt-5 flex flex-wrap gap-2">
@@ -169,7 +169,7 @@ export function Home() {
                   setGoal(ex);
                   inputRef.current?.focus();
                 }}
-                className="rounded-full border border-line px-3 py-1 text-left text-[12.5px] text-ink-2 transition-colors hover:border-line-strong hover:bg-surface hover:text-ink"
+                className="rounded-full border border-line px-3 py-1 text-left text-xs text-ink-2 transition-colors hover:border-line-strong hover:bg-surface hover:text-ink"
               >
                 {ex}
               </button>
@@ -210,7 +210,7 @@ function Dropzone({ onFiles, children }: { onFiles: (f: FileList) => void; child
     >
       {children}
       {over ? (
-        <div className="lg-fade-in pointer-events-none absolute inset-0 grid place-items-center rounded-2xl border-2 border-dashed border-accent bg-accent-soft/90 text-[14px] font-medium text-accent-ink">
+        <div className="lg-fade-in pointer-events-none absolute inset-0 grid place-items-center rounded-2xl border-2 border-dashed border-accent bg-accent-soft/90 text-sm font-medium text-accent-ink">
           Drop to attach as sources
         </div>
       ) : null}
@@ -268,7 +268,7 @@ function RecentRuns() {
     <section className="mt-20 max-w-3xl">
       <SectionLabel>Recent runs</SectionLabel>
       {err ? (
-        <div className="mt-3 flex items-center gap-3 text-[13px] text-ink-2">
+        <div className="mt-3 flex items-center gap-3 text-sm text-ink-2">
           <span className="size-1.5 rounded-full bg-red" />
           {err}
           <Button size="sm" variant="ghost" onClick={load}>
@@ -283,7 +283,7 @@ function RecentRuns() {
           ))}
         </div>
       ) : !runs?.length ? (
-        <p className="mt-3 text-[13px] text-ink-3">No runs yet. Your first one will show up here, and its link can be shared.</p>
+        <p className="mt-3 text-sm text-ink-3">No runs yet. Your first one will show up here, and its link can be shared.</p>
       ) : (
         <ul className="mt-2 divide-y divide-line">
           {runs.slice(0, 12).map((r) => (
@@ -293,9 +293,9 @@ function RecentRuns() {
                 className="group -mx-3 flex items-center gap-4 rounded-lg px-3 py-3 transition-colors hover:bg-surface"
               >
                 <StatusDot status={r.status} />
-                <span className="min-w-0 flex-1 truncate text-[14px] text-ink">{r.goal}</span>
-                <span className="w-28 shrink-0 text-[12px] text-ink-3">{RUN_STATUS_LABEL[r.status] ?? r.status}</span>
-                <span className="w-20 shrink-0 text-right text-[12px] text-ink-4">{relativeTime(r.created_at)}</span>
+                <span className="min-w-0 flex-1 truncate text-sm text-ink">{r.goal}</span>
+                <span className="w-28 shrink-0 text-xs text-ink-3">{RUN_STATUS_LABEL[r.status] ?? r.status}</span>
+                <span className="w-20 shrink-0 text-right text-xs text-ink-4">{relativeTime(r.created_at)}</span>
                 <ArrowRight className="size-3.5 shrink-0 text-ink-4 opacity-0 transition-opacity group-hover:opacity-100" />
               </Link>
             </li>
