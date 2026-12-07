@@ -25,7 +25,10 @@ export function VersionsTab({ node }: { node: Node }) {
     backend
       .listVersions(node.id)
       .then((v) => alive && setFetched(v))
-      .catch(() => {});
+      .catch((err) => {
+        // Keep whatever versions we already have; the live state still supplies new ones.
+        console.error(`Failed to load versions for node ${node.id}`, err);
+      });
     return () => {
       alive = false;
     };
