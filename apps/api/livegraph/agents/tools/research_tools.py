@@ -10,6 +10,7 @@ round 2 on when a round added fewer than RESEARCH_MIN_NEW_DOCS documents (dimini
 
 from __future__ import annotations
 
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai import RunContext, Tool
 from pydantic_ai.tools import ToolDefinition
 

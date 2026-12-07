@@ -10,6 +10,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 

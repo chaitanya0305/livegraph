@@ -8,6 +8,7 @@ import uuid
 from types import SimpleNamespace
 from uuid import UUID
 
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai.messages import (
     ModelRequest,
     ModelResponse,

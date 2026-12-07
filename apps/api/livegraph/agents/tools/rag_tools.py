@@ -18,6 +18,7 @@ from typing import Any, Literal
 from urllib.parse import urlparse
 from uuid import UUID
 
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai import RunContext, Tool
 from pydantic_ai.tools import ToolDefinition
 from sqlalchemy import select

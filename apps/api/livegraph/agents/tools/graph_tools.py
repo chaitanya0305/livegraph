@@ -13,6 +13,7 @@ from __future__ import annotations
 import html
 from typing import Literal
 
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai import RunContext, Tool
 from pydantic_ai.tools import ToolDefinition
 

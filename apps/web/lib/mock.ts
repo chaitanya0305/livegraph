@@ -446,6 +446,7 @@ class MockRun {
       ...subqs.map(([, t, q]) => `- **${t}**: ${q}\n`),
     ];
     const stream = this.streamText(plan, planText.join(""), task, 30);
+    // fixmyslop-ignore[slop/empty-catch] only marks the promise handled; it is awaited below, which surfaces any error
     stream.catch(() => {}); // awaited below
 
     await this.tool(plan, task, "list_documents", {}, "run scope", () => ({
@@ -857,6 +858,7 @@ class MockRun {
         const list = CLAIMS.map((t, i) => `**C${i + 1}.** ${t}`).join("\n\n");
         const text = `### Claims under test${steerLine}\n\n${list}`;
         const streaming = this.streamText(node.id, text, task, 30);
+        // fixmyslop-ignore[slop/empty-catch] only marks the promise handled; it is awaited below, which surfaces any error
         streaming.catch(() => {}); // awaited below; avoid an unhandled rejection if we bail early
         for (let i = 0; i < CLAIMS.length; i++) {
           await wait(450);

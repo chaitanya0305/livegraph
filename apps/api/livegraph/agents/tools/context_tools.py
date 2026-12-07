@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import html
 
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai import RunContext, Tool
 from pydantic_ai.tools import ToolDefinition
 from sqlalchemy import func, literal_column, select

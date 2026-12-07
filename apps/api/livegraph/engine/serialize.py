@@ -20,14 +20,17 @@ from livegraph.protocol import (
 )
 
 
+# fixmyslop-ignore[slop/pointless-wrapper] run_out/node_out/edge_out/version_out are the serialization API used by the engine and routers
 def run_out(r: Run) -> RunSummary:
     return RunSummary.model_validate(r)
 
 
+# fixmyslop-ignore[slop/pointless-wrapper] part of the serialization API (see run_out)
 def node_out(n: Node) -> NodeOut:
     return NodeOut.model_validate(n)
 
 
+# fixmyslop-ignore[slop/pointless-wrapper] part of the serialization API (see run_out)
 def edge_out(e: Edge) -> EdgeOut:
     return EdgeOut.model_validate(e)
 

@@ -16,6 +16,7 @@ import time
 import uuid
 from typing import Any
 
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai.usage import UsageLimits
 
 from livegraph import rag

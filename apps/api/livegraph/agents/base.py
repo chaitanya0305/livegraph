@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from pydantic import BaseModel
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai import Agent, PromptedOutput, Tool, ToolOutput
 from pydantic_ai.capabilities import PrepareTools
 from pydantic_ai.models import Model

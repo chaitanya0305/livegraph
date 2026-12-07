@@ -42,6 +42,7 @@ agents = AgentFactory(
 agent = agents.get()
 
 
+# fixmyslop-ignore[slop/pointless-wrapper] build_prompt is the interface every agent module exposes (spec.build_prompt in engine/core.py)
 def build_prompt(ctx: AgentContext) -> str:
     return build_debate_prompt(ctx)
 

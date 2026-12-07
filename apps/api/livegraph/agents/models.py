@@ -12,6 +12,7 @@ from typing import Literal
 
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 
+# fixmyslop-ignore[deps/phantom-import] pydantic_ai is provided by the declared pydantic-ai-slim distribution
 from pydantic_ai.models import Model  # noqa: E402
 
 from livegraph.config import settings  # noqa: E402
